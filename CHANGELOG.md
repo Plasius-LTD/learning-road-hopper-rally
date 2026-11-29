@@ -4,6 +4,20 @@ All notable changes to this package are documented here.
 
 ## Unreleased
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [1.1.10] - 2026-11-29
+
 - Refresh npm dependency lockfile to current supported stable versions (weekly maintenance, 2026-11-29). Refresh published Plasius package baselines after upstream releases.
 
 - **Added**
@@ -194,3 +208,4 @@ All notable changes to this package are documented here.
 [1.1.7]: https://github.com/Plasius-LTD/learning-road-hopper-rally/releases/tag/v1.1.7
 [1.1.8]: https://github.com/Plasius-LTD/learning-road-hopper-rally/releases/tag/v1.1.8
 [1.1.9]: https://github.com/Plasius-LTD/learning-road-hopper-rally/releases/tag/v1.1.9
+[1.1.10]: https://github.com/Plasius-LTD/learning-road-hopper-rally/releases/tag/v1.1.10
