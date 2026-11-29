@@ -79,8 +79,8 @@
   },
   "homepage": "https://github.com/Plasius-LTD/learning-road-hopper-rally#readme",
   "dependencies": {
-    "@plasius/game-audio": "^0.1.11",
-    "@plasius/learning": "^0.8.6",
+    "@plasius/game-audio": "^0.1.12",
+    "@plasius/learning": "^0.8.7",
     "quickjs-emscripten": "0.32.0"
   },
   "devDependencies": {
