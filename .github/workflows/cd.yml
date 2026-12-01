@@ -198,8 +198,10 @@ jobs:
             exit 1
           fi
 
+          npm install --global npm@11.6.2 --ignore-scripts --registry https://registry.npmjs.org
           ACTUAL_NPM="$(npm --version)"
           node - "${ACTUAL_NPM}" <<'NODE'
+          if (!/^\d+\.\d+\.\d+$/u.test(process.argv[2] ?? "")) process.exit(1);
           const actual = process.argv[2].split(".").map(Number);
           const minimum = "11.5.1".split(".").map(Number);
           for (let index = 0; index < 3; index += 1) {
@@ -465,7 +467,6 @@ jobs:
         with:
           node-version-file: ".nvmrc"
           package-manager-cache: false
-          registry-url: "https://registry.npmjs.org"
 
       - name: Verify release runtime
         run: |
@@ -478,8 +479,10 @@ jobs:
             exit 1
           fi
 
+          npm install --global npm@11.6.2 --ignore-scripts --registry https://registry.npmjs.org
           ACTUAL_NPM="$(npm --version)"
           node - "${ACTUAL_NPM}" <<'NODE'
+          if (!/^\d+\.\d+\.\d+$/u.test(process.argv[2] ?? "")) process.exit(1);
           const actual = process.argv[2].split(".").map(Number);
           const minimum = "11.5.1".split(".").map(Number);
           for (let index = 0; index < 3; index += 1) {
@@ -869,21 +872,37 @@ jobs:
         with:
           subject-path: ${{ steps.release.outputs.sbom_path }}
 
-      - name: Publish package with npm provenance
+      - name: Revalidate exact main immediately before npm publication
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_commit_sha }}
+        run: |
+          set -euo pipefail
+
+          git fetch origin main --no-tags
+          REMOTE_MAIN="$(git rev-parse refs/remotes/origin/main)"
+          if [ "${REMOTE_MAIN}" != "${EXPECTED_SHA}" ]; then
+            echo "main moved to ${REMOTE_MAIN}; refusing npm publication for ${EXPECTED_SHA}." >&2
+            exit 1
+          fi
+
+      - name: Publish package through npm OIDC
         if: steps.release.outputs.should_publish_npm == 'true'
         env:
           DIST_TAG: ${{ steps.release.outputs.dist_tag }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           TARBALL: ${{ steps.release.outputs.tarball_path }}
         run: |
           set -euo pipefail
 
-          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
-            echo "The production-scoped NPM_TOKEN is required for package publication." >&2
+          if [ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] || [ -z "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then
+            echo "GitHub OIDC is unavailable; refusing npm publication." >&2
             exit 1
           fi
+          NPM_CONFIG_DIRECTORY="$(mktemp -d "${RUNNER_TEMP}/npm-oidc.XXXXXX")"
+          trap 'rm -rf -- "${NPM_CONFIG_DIRECTORY}"' EXIT
+          : > "${NPM_CONFIG_DIRECTORY}/user.npmrc"
+          : > "${NPM_CONFIG_DIRECTORY}/global.npmrc"
           PUBLISH_ARGS=(--access public --provenance --registry https://registry.npmjs.org --tag "${DIST_TAG}")
-          npm publish "./${TARBALL}" --ignore-scripts "${PUBLISH_ARGS[@]}"
+          NPM_CONFIG_USERCONFIG="${NPM_CONFIG_DIRECTORY}/user.npmrc" NPM_CONFIG_GLOBALCONFIG="${NPM_CONFIG_DIRECTORY}/global.npmrc" npm publish "./${TARBALL}" --ignore-scripts "${PUBLISH_ARGS[@]}"
 
       - name: Skip duplicate npm publication
         if: steps.release.outputs.should_publish_npm != 'true'
