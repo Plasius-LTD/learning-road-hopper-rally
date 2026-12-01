@@ -12,6 +12,10 @@ Reuse Schema's reviewed publisher contract: supported pinned npm 11.6.2 on the r
 
 Preserve this package's existing source CI, build, private-artifact checks, export/assessment checks, assets, release metadata generation, artifact verification, SBOM and GitHub release path. No package runtime, curriculum, assessment, dependency or existing coverage threshold changes are needed. The read-only packaging mode used for Arcade registration is unnecessary for this already registered package and is not added.
 
+## Repository controls
+
+The baseline has no main branch protection or production deployment branch policy. Before merging, adopt the reviewed Schema main controls: administrator-enforced, strict GitHub Actions checks for `build-test`, `Public artifact integrity` and `Trusted head admission`; pull-request-only changes with no extra reviewer requirement; no force pushes or deletion. The production environment must permit only the exact main branch and disallow administrator bypass. Preserve the release-preparation GitHub App and unrelated secrets. Freeze the reviewed source while CI runs. These controls implement the owner's secure pipeline requirement; they do not authorize new publication credentials. Record before/after metadata and verify the normal metadata PR can still merge under the required checks.
+
 ## Verification and delivery
 
 Add requirement-derived tests before changing the workflow. Execute its actual publication shell with controlled Git/npm boundaries to verify sealed arguments, real npm acceptance of distinct empty configs, cleanup, missing OIDC, stale main and propagated failures. Run the full package tests and unchanged coverage gates, type checks, lint, build, package checks and audit. Verify source CI, main CI and ordinary production CD, then public integrity/provenance, registry signatures and anonymous consumers. Recheck the exact Trusted Publisher and npm secret absence. Preserve branch protection and other runner admissions.
