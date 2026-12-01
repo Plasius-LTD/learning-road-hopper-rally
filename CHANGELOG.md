@@ -4,6 +4,20 @@ All notable changes to this package are documented here.
 
 ## Unreleased
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [1.1.11] - 2026-12-01
+
 - Require GitHub-hosted npm Trusted Publishing with no stored publishing credential, isolated npm configuration and an immediate current-main release check.
 
 - **Added**
@@ -211,3 +225,4 @@ All notable changes to this package are documented here.
 [1.1.8]: https://github.com/Plasius-LTD/learning-road-hopper-rally/releases/tag/v1.1.8
 [1.1.9]: https://github.com/Plasius-LTD/learning-road-hopper-rally/releases/tag/v1.1.9
 [1.1.10]: https://github.com/Plasius-LTD/learning-road-hopper-rally/releases/tag/v1.1.10
+[1.1.11]: https://github.com/Plasius-LTD/learning-road-hopper-rally/releases/tag/v1.1.11
