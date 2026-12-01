@@ -4,6 +4,8 @@ All notable changes to this package are documented here.
 
 ## Unreleased
 
+- Require GitHub-hosted npm Trusted Publishing with no stored publishing credential, isolated npm configuration and an immediate current-main release check.
+
 - **Added**
   - (placeholder)
 

@@ -68,3 +68,7 @@ npm run pack:check
 ```
 
 Tasks: [initial reference module #1](https://github.com/Plasius-LTD/learning-road-hopper-rally/issues/1), [evidence-led revision #6](https://github.com/Plasius-LTD/learning-road-hopper-rally/issues/6).
+
+## Package releases
+
+Releases use npm Trusted Publishing from this repository's main `cd.yml` workflow and GitHub `production` environment. No stored npm publishing token or local publication is supported. The pipeline preserves package-specific builds and publishes the verified archive with provenance. See the [release design](docs/design/tokenless-npm-publication.md) and [ADR-0002](docs/adrs/adr-0002-tokenless-npm-publication.md) for verification and recovery.
